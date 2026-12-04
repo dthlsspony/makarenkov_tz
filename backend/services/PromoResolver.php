@@ -32,7 +32,8 @@ final class PromoResolver
 
         $promo = $this->catalog->getPromoCode($promoCode);
         if ($promo === null) {
-            throw new InvalidPromoException("Промокод «$promoCode» не найден");
+            // «» — часть идентификатора в PHP, поэтому переменная в кавычках-ёлочках: {$promoCode}
+            throw new InvalidPromoException("Промокод «{$promoCode}» не найден");
         }
 
         $now = $this->clock->now();

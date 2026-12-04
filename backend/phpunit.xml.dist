@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         failOnRisky="true"
+         failOnWarning="true"
+         cacheResult="false">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests/unit</directory>
+        </testsuite>
+        <testsuite name="models">
+            <directory>tests/models</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>domain</directory>
+            <directory>services</directory>
+            <directory>models</directory>
+        </include>
+    </source>
+</phpunit>
