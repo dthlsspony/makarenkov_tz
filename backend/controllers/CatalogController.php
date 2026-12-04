@@ -31,6 +31,11 @@ final class CatalogController extends Controller
         /** @var CatalogRepository $catalog */
         $catalog = Yii::createObject(CatalogRepository::class);
 
+        /*
+         * Скрытая категория скрывает только свою акцию, а не товары:
+         * поэтому отдаём все товары и все категории (без промо-данных —
+         * акции считает и применяет только сервер).
+         */
         return [
             'legalEntities' => $catalog->getLegalEntities(),
             'products' => array_map(
@@ -41,7 +46,7 @@ final class CatalogController extends Controller
                     'categoryIds' => $product->categoryIds,
                     'legalEntity' => $product->legalEntity,
                 ],
-                $catalog->getVisibleProducts(),
+                $catalog->getProducts(),
             ),
             'categories' => array_values(array_map(
                 static fn ($category) => [
@@ -49,7 +54,7 @@ final class CatalogController extends Controller
                     'name' => $category->name,
                     'parentId' => $category->parentId,
                 ],
-                array_filter($catalog->getCategories(), static fn ($category) => !$category->hidden),
+                $catalog->getCategories(),
             )),
             'settings' => [
                 'deliveryPrices' => [

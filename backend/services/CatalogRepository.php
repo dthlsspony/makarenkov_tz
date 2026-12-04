@@ -49,13 +49,10 @@ final class CatalogRepository
         return $this->categories;
     }
 
-    /** @return Product[] видимые товары для страницы каталога */
-    public function getVisibleProducts(): array
+    /** @return Product[] все товары каталога */
+    public function getProducts(): array
     {
-        return array_values(array_filter(
-            $this->products,
-            fn (Product $product) => $product->categoryIds !== [] && $this->hasVisibleCategory($product),
-        ));
+        return array_values($this->products);
     }
 
     public function getPromoCode(string $code): ?PromoCode
@@ -94,17 +91,6 @@ final class CatalogRepository
     public function getLegalEntities(): array
     {
         return $this->legalEntities;
-    }
-
-    private function hasVisibleCategory(Product $product): bool
-    {
-        foreach ($product->categoryIds as $categoryId) {
-            $category = $this->categories[$categoryId] ?? null;
-            if ($category !== null && !$category->hidden) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private function hydrate(array $data): void
