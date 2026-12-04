@@ -90,6 +90,12 @@ final class CatalogRepository
         return $this->legalEntities[$key] ?? $key;
     }
 
+    /** @return array<string, string> ключ юрлица => название */
+    public function getLegalEntities(): array
+    {
+        return $this->legalEntities;
+    }
+
     private function hasVisibleCategory(Product $product): bool
     {
         foreach ($product->categoryIds as $categoryId) {

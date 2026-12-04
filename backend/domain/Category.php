@@ -28,6 +28,6 @@ final readonly class Category
 
     public function promoActiveOn(\DateTimeImmutable $now): bool
     {
-        return !$this->hasPromo() || ($now >= $this->promoFrom && $now <= $this->promoTo);
+        return $this->hasPromo() && $now >= $this->promoFrom && $now <= $this->promoTo;
     }
 }
