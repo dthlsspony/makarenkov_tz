@@ -1,0 +1,180 @@
+{
+    "legalEntities": {
+        "nutrition": "ООО «СпортПит»",
+        "merch": "ООО «СпортМерч»"
+    },
+    "categories": [
+        {
+            "id": "nutrition",
+            "name": "Спортивное питание",
+            "parentId": null,
+            "hidden": false,
+            "promoPercent": 5,
+            "promoFrom": "2026-12-01",
+            "promoTo": "2026-12-31"
+        },
+        {
+            "id": "protein",
+            "name": "Протеины",
+            "parentId": "nutrition",
+            "hidden": false,
+            "promoPercent": 10,
+            "promoFrom": "2026-12-01",
+            "promoTo": "2026-12-31"
+        },
+        {
+            "id": "creatine",
+            "name": "Креатин",
+            "parentId": "nutrition",
+            "hidden": false
+        },
+        {
+            "id": "vitamins",
+            "name": "Витамины",
+            "parentId": "nutrition",
+            "hidden": true,
+            "promoPercent": 15,
+            "promoFrom": "2026-12-01",
+            "promoTo": "2026-12-31"
+        },
+        {
+            "id": "merch",
+            "name": "Мерч",
+            "parentId": null,
+            "hidden": false
+        },
+        {
+            "id": "tshirts",
+            "name": "Футболки",
+            "parentId": "merch",
+            "hidden": false,
+            "promoPercent": 20,
+            "promoFrom": "2026-12-05",
+            "promoTo": "2026-12-20"
+        },
+        {
+            "id": "accessories",
+            "name": "Аксессуары",
+            "parentId": "merch",
+            "hidden": false
+        }
+    ],
+    "products": [
+        {
+            "id": "whey-1",
+            "name": "Протеин Whey Premium 1 кг",
+            "price": 3499,
+            "categoryIds": ["protein"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "casein-1",
+            "name": "Казеин Night 900 г",
+            "price": 2999,
+            "categoryIds": ["protein"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "gainer-1",
+            "name": "Гейнер Mass 3 кг",
+            "price": 2799,
+            "categoryIds": ["nutrition"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "creatine-1",
+            "name": "Креатин моногидрат 300 г",
+            "price": 1290,
+            "categoryIds": ["creatine"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "bcaa-1",
+            "name": "BCAA 2:1 400 г",
+            "price": 1890,
+            "categoryIds": ["nutrition", "protein"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "vitamin-d3",
+            "name": "Витамин D3 2000 IU",
+            "price": 690,
+            "categoryIds": ["vitamins"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "multivitamin-1",
+            "name": "Мультивитамины 90 капсул",
+            "price": 1190,
+            "categoryIds": ["vitamins"],
+            "legalEntity": "nutrition"
+        },
+        {
+            "id": "tshirt-black",
+            "name": "Футболка Iron Will",
+            "price": 1490,
+            "categoryIds": ["tshirts"],
+            "legalEntity": "merch"
+        },
+        {
+            "id": "tshirt-white",
+            "name": "Футболка Be Strong",
+            "price": 1390,
+            "categoryIds": ["tshirts"],
+            "legalEntity": "merch"
+        },
+        {
+            "id": "cap-1",
+            "name": "Кепка Run More",
+            "price": 990,
+            "categoryIds": ["merch"],
+            "legalEntity": "merch"
+        },
+        {
+            "id": "shaker-1",
+            "name": "Шейкер 700 мл",
+            "price": 590,
+            "categoryIds": ["accessories"],
+            "legalEntity": "merch"
+        },
+        {
+            "id": "bottle-1",
+            "name": "Бутылка для воды 1 л",
+            "price": 790,
+            "categoryIds": ["accessories"],
+            "legalEntity": "merch"
+        }
+    ],
+    "promoCodes": [
+        {
+            "code": "WINTER15",
+            "percent": 15,
+            "validFrom": "2026-11-15",
+            "validTo": "2026-12-31",
+            "minOrderAmount": null
+        },
+        {
+            "code": "GREET10",
+            "percent": 10,
+            "validFrom": "2026-12-01",
+            "validTo": "2026-12-31",
+            "minOrderAmount": 3000
+        },
+        {
+            "code": "SPRING20",
+            "percent": 20,
+            "validFrom": "2027-03-01",
+            "validTo": "2027-03-31",
+            "minOrderAmount": null
+        }
+    ],
+    "settings": {
+        "deliveryPrices": {
+            "regular": 300,
+            "express": 600
+        },
+        "freeDeliveryThreshold": 4000,
+        "giftThreshold": 5000,
+        "giftProductId": "shaker-1"
+    }
+}
