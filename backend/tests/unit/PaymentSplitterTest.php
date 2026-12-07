@@ -49,6 +49,22 @@ final class PaymentSplitterTest extends TestCase
         $this->assertSame(500, $payments[1]['amount']);
     }
 
+    public function testCustomerExampleFromClarifications(): void
+    {
+        // Пример из уточнений заказчика (07.12.2026): после скидок у первого
+        // юрлица 800 ₽, у второго 200 ₽, доставка бесплатная -> платежи 800 и 200.
+        $payments = ServiceFactory::payments()->split(
+            ['nutrition' => 800, 'merch' => 200],
+            [],
+            0,
+        );
+
+        $this->assertSame([
+            ['legalEntity' => 'ООО «СпортПит»', 'amount' => 800],
+            ['legalEntity' => 'ООО «СпортМерч»', 'amount' => 200],
+        ], $payments);
+    }
+
     public function testFreeDeliveryChangesNoPayment(): void
     {
         $payments = ServiceFactory::payments()->split(
