@@ -1,0 +1,15 @@
+# Composer / npm
+vendor/
+node_modules/
+
+# Yii runtime
+backend/runtime/
+backend/web/assets/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Task source file (not part of the solution)
+*.pdf
