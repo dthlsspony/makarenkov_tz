@@ -18,7 +18,6 @@ use app\domain\Product;
 final class CartCalculator
 {
     public function __construct(
-        private readonly CatalogRepository $catalog,
         private readonly DiscountCalculator $discounts,
         private readonly PromoResolver $promo,
         private readonly GiftDeliveryCalculator $giftDelivery,

@@ -49,6 +49,21 @@ final class PaymentSplitterTest extends TestCase
         $this->assertSame(500, $payments[1]['amount']);
     }
 
+    public function testDeliveryOnTieDoesNotDependOnCartOrder(): void
+    {
+        // Ревью: тай-брейк не должен зависеть от порядка товаров в запросе.
+        // При равенстве доставка всегда «СпортПиту» (nutrition).
+        $payments = ServiceFactory::payments()->split(
+            ['merch' => 500, 'nutrition' => 500],
+            [],
+            300,
+        );
+
+        $amounts = array_column($payments, 'amount', 'legalEntity');
+        $this->assertSame(800, $amounts['ООО «СпортПит»']);
+        $this->assertSame(500, $amounts['ООО «СпортМерч»']);
+    }
+
     public function testCustomerExampleFromClarifications(): void
     {
         // Пример из уточнений заказчика (07.12.2026): после скидок у первого

@@ -36,12 +36,16 @@ final class DiscountCalculator
         $percent = 0;
         $reasons = [];
 
+        // Текущее время берётся один раз на строку: все категории строки
+        // проверяются против одного и того же момента.
+        $now = $this->clock->now();
+
         if ($registered) {
             $percent += self::REGISTERED_DISCOUNT_PERCENT;
             $reasons[] = sprintf('Скидка зарегистрированного покупателя %d%%', self::REGISTERED_DISCOUNT_PERCENT);
         }
 
-        $bestPromo = $this->bestCategoryPromo($product);
+        $bestPromo = $this->bestCategoryPromo($product, $now);
         if ($bestPromo !== null) {
             $percent += $bestPromo['percent'];
             $reasons[] = sprintf('Акция категории «%s» %d%%', $bestPromo['categoryName'], $bestPromo['percent']);
@@ -56,13 +60,13 @@ final class DiscountCalculator
      *
      * @return array{percent: int, categoryName: string}|null
      */
-    private function bestCategoryPromo(Product $product): ?array
+    private function bestCategoryPromo(Product $product, \DateTimeImmutable $now): ?array
     {
         $best = null;
 
         foreach ($product->categoryIds as $categoryId) {
             foreach ($this->categoryChain($categoryId) as $category) {
-                if ($category->hidden || !$category->promoActiveOn($this->clock->now())) {
+                if ($category->hidden || !$category->promoActiveOn($now)) {
                     continue;
                 }
                 if ($best === null || $category->promoPercent > $best['percent']) {

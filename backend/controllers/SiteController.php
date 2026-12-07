@@ -9,7 +9,7 @@ use yii\web\ErrorAction;
  * index — стартовая страница (заглушка для проверки, что сервис жив),
  * error — отдаёт ошибки (в том числе API) в формате JSON/HTML по negotiated format.
  */
-class SiteController extends Controller
+final class SiteController extends Controller
 {
     public function actions(): array
     {

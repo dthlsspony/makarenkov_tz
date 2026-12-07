@@ -4,7 +4,6 @@ namespace app\controllers;
 
 use app\services\CatalogRepository;
 use app\services\GiftDeliveryCalculator;
-use yii\filters\Cors;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use Yii;
@@ -22,10 +21,12 @@ final class CatalogController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => ['index' => ['GET']],
             ],
-            'cors' => ['class' => Cors::class],
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function actionIndex(): array
     {
         /** @var CatalogRepository $catalog */

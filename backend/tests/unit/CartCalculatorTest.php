@@ -14,6 +14,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class CartCalculatorTest extends TestCase
 {
+    /**
+     * @return array{product: \app\domain\Product, qty: int}
+     */
     private function line(string $productId, int $qty): array
     {
         return ['product' => ServiceFactory::catalog()->getProduct($productId), 'qty' => $qty];
@@ -116,6 +119,69 @@ final class CartCalculatorTest extends TestCase
         $this->assertFalse($result->deliveryFree);
         $this->assertSame(600, $result->deliveryPrice);
         $this->assertSame(5398 + 600, $result->total);
+    }
+
+    public function testSingleEntityCartProducesSinglePayment(): void
+    {
+        // Ревью: заказ из товаров одного юрлица — один платёж
+        // (товар + платная доставка).
+        $result = ServiceFactory::calculator()->calculate(new CartRequest(
+            [$this->line('cap-1', 1)], // 990, акции нет
+            registered: false,
+            promoCode: null,
+            deliveryType: 'regular',
+        ));
+
+        $this->assertCount(1, $result->payments);
+        $this->assertSame(990 + 300, $result->payments[0]['amount']);
+        $this->assertSame(1290, $result->total);
+    }
+
+    public function testPaymentsSumEqualsTotalOnRandomCarts(): void
+    {
+        // Ревью: главный инвариант «сумма платежей == итог» на случайных
+        // корзинах. Фиксированный seed — тест детерминированный.
+        mt_srand(20261207);
+
+        $catalog = ServiceFactory::catalog();
+        $products = array_values($catalog->getProducts());
+        $promoCodes = [null, 'WINTER15', 'GREET10'];
+        $deliveryTypes = ['regular', 'express'];
+
+        for ($cartIndex = 0; $cartIndex < 300; $cartIndex++) {
+            $lines = [];
+            $linesCount = mt_rand(1, 4);
+            for ($j = 0; $j < $linesCount; $j++) {
+                $product = $products[mt_rand(0, count($products) - 1)];
+                $lines[] = ['product' => $product, 'qty' => mt_rand(1, 50)];
+            }
+
+            $promoCode = $promoCodes[mt_rand(0, 2)];
+            $deliveryType = $deliveryTypes[mt_rand(0, 1)];
+
+            try {
+                $result = ServiceFactory::calculator()->calculate(new CartRequest(
+                    $lines,
+                    registered: (bool) mt_rand(0, 1),
+                    promoCode: $promoCode,
+                    deliveryType: $deliveryType,
+                ));
+            } catch (\app\services\exception\InvalidPromoException $e) {
+                continue; // GREET10 при сумме меньше 3000 — допустимо
+            }
+
+            $paymentsSum = array_sum(array_column($result->payments, 'amount'));
+            $this->assertSame(
+                $result->total,
+                $paymentsSum,
+                "Корзина #$cartIndex: сумма платежей разошлась с итогом",
+            );
+            $this->assertSame(
+                $result->goodsTotal + $result->deliveryPrice,
+                $result->total,
+                "Корзина #$cartIndex: итог не равен товары + доставка",
+            );
+        }
     }
 
     public function testResponseShapeHasAllSections(): void

@@ -65,7 +65,6 @@ final class ServiceFactory
         $clock ??= self::clock();
 
         return new CartCalculator(
-            $catalog,
             new DiscountCalculator($catalog, $clock),
             new PromoResolver($catalog, $clock),
             new GiftDeliveryCalculator($catalog),

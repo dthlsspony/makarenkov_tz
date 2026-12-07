@@ -93,7 +93,6 @@ $config = [
             ],
             \app\services\CartCalculator::class => [
                 '__construct()' => [
-                    \yii\di\Instance::of(\app\services\CatalogRepository::class),
                     \yii\di\Instance::of(\app\services\DiscountCalculator::class),
                     \yii\di\Instance::of(\app\services\PromoResolver::class),
                     \yii\di\Instance::of(\app\services\GiftDeliveryCalculator::class),

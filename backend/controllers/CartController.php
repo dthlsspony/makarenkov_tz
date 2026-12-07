@@ -6,7 +6,6 @@ use app\models\CartCalculateForm;
 use app\services\CatalogRepository;
 use app\services\CartCalculator;
 use app\services\exception\InvalidPromoException;
-use yii\filters\Cors;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use Yii;
@@ -17,6 +16,10 @@ use Yii;
  * Ошибки валидации и невалидный промокод возвращаются как
  * 422 {"errors": {...}}, прочее обрабатывает errorHandler Yii.
  * Ответ всегда JSON — формат задан в config/web.php.
+ *
+ * CORS не настроен осознанно: фронтенд ходит через Vite-прокси
+ * (same-origin). Для кросс-доменного доступа потребуется фильтр
+ * yii\filters\Cors с явным списком Origin и OPTIONS-маршруты.
  */
 final class CartController extends Controller
 {
@@ -27,10 +30,12 @@ final class CartController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => ['calculate' => ['POST']],
             ],
-            'cors' => ['class' => Cors::class],
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function actionCalculate(): array
     {
         /** @var CatalogRepository $catalog */
@@ -52,6 +57,10 @@ final class CartController extends Controller
         return $result->toResponse();
     }
 
+    /**
+     * @param array<string, array<int, string>> $errors
+     * @return array<string, array<string, array<int, string>>>
+     */
     private function errorsResponse(array $errors): array
     {
         Yii::$app->response->setStatusCode(422);

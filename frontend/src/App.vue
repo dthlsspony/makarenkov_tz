@@ -28,9 +28,11 @@ const selected = computed(() => products.value.filter((p) => (qty[p.id] ?? 0) > 
 
 function categoryName(product) {
   const cats = catalog.value?.categories ?? []
-  const id = product.categoryIds[0]
-  const cat = cats.find((c) => c.id === id)
-  return cat?.name ?? ''
+  // Товар может лежать в нескольких категориях — показываем все
+  return product.categoryIds
+    .map((id) => cats.find((c) => c.id === id)?.name)
+    .filter(Boolean)
+    .join(', ')
 }
 
 function entityLabel(product) {

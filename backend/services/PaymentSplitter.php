@@ -51,12 +51,15 @@ final class PaymentSplitter
         $maxEntity = null;
         $maxAmount = -1;
         foreach ($payments as $entityKey => $amount) {
-            if ($amount > $maxAmount) {
+            // Документированное правило (README, DECISIONS §2.9): при равенстве
+            // сумм доставка уходит «СпортПиту» (nutrition) — независимо от
+            // порядка товаров в запросе.
+            if ($amount > $maxAmount || ($amount === $maxAmount && $entityKey === 'nutrition')) {
                 $maxAmount = $amount;
                 $maxEntity = $entityKey;
             }
         }
 
-        return $maxEntity;
+        return (string) $maxEntity;
     }
 }

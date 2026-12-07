@@ -10,6 +10,7 @@ final readonly class CartCalculationResult
 {
     /**
      * @param CalculatedItem[] $items
+     * @param array{code: string, percent: int, discount: int}|null $promo
      * @param array<int, array{legalEntity: string, amount: int}> $payments
      */
     public function __construct(
@@ -26,6 +27,9 @@ final readonly class CartCalculationResult
     ) {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function toResponse(): array
     {
         return [

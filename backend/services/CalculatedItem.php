@@ -21,6 +21,9 @@ final readonly class CalculatedItem
     ) {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function toResponse(): array
     {
         return [

@@ -22,7 +22,7 @@ final class PromoResolver
     }
 
     /**
-     * @return array{code: string, percent: int}
+     * @return array{code: string, percent: int}|array{} пустой массив — промокод не передан
      */
     public function resolve(?string $promoCode, int $itemsTotalAfterDiscounts): array
     {

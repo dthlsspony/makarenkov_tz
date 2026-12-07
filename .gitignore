@@ -1,6 +1,7 @@
 # Composer / npm
 vendor/
 node_modules/
+frontend/dist/
 
 # Yii runtime
 backend/runtime/

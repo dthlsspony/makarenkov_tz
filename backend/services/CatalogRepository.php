@@ -15,14 +15,16 @@ final class CatalogRepository
     private const TIMEZONE = 'Europe/Moscow';
 
     /** @var array<string, Category> */
-    private array $categories = [];
+    private array $_categories = [];
     /** @var array<string, Product> */
-    private array $products = [];
+    private array $_products = [];
     /** @var array<string, PromoCode> */
-    private array $promoCodes = [];
+    private array $_promoCodes = [];
     /** @var array<string, string> */
-    private array $legalEntities = [];
-    private array $settings;
+    private array $_legalEntities = [];
+
+    /** @var array<string, mixed> */
+    private array $_settings;
 
     public function __construct(string $jsonPath)
     {
@@ -35,71 +37,74 @@ final class CatalogRepository
 
     public function getProduct(string $id): ?Product
     {
-        return $this->products[$id] ?? null;
+        return $this->_products[$id] ?? null;
     }
 
     public function getCategory(string $id): ?Category
     {
-        return $this->categories[$id] ?? null;
+        return $this->_categories[$id] ?? null;
     }
 
     /** @return Category[] */
     public function getCategories(): array
     {
-        return $this->categories;
+        return $this->_categories;
     }
 
     /** @return Product[] все товары каталога */
     public function getProducts(): array
     {
-        return array_values($this->products);
+        return array_values($this->_products);
     }
 
     public function getPromoCode(string $code): ?PromoCode
     {
-        return $this->promoCodes[strtoupper(trim($code))] ?? null;
+        return $this->_promoCodes[strtoupper(trim($code))] ?? null;
     }
 
     public function getGiftProduct(): Product
     {
-        $id = $this->settings['giftProductId'];
-        return $this->products[$id] ?? throw new \RuntimeException("Подарочный товар не найден: $id");
+        $id = $this->_settings['giftProductId'];
+        return $this->_products[$id] ?? throw new \RuntimeException("Подарочный товар не найден: $id");
     }
 
     public function getDeliveryPrice(string $deliveryType): int
     {
-        return $this->settings['deliveryPrices'][$deliveryType]
+        return $this->_settings['deliveryPrices'][$deliveryType]
             ?? throw new \RuntimeException("Неизвестный тип доставки: $deliveryType");
     }
 
     public function getFreeDeliveryThreshold(): int
     {
-        return $this->settings['freeDeliveryThreshold'];
+        return $this->_settings['freeDeliveryThreshold'];
     }
 
     public function getGiftThreshold(): int
     {
-        return $this->settings['giftThreshold'];
+        return $this->_settings['giftThreshold'];
     }
 
     public function legalEntityName(string $key): string
     {
-        return $this->legalEntities[$key] ?? $key;
+        return $this->_legalEntities[$key] ?? $key;
     }
 
     /** @return array<string, string> ключ юрлица => название */
     public function getLegalEntities(): array
     {
-        return $this->legalEntities;
+        return $this->_legalEntities;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function hydrate(array $data): void
     {
-        $this->legalEntities = $data['legalEntities'];
-        $this->settings = $data['settings'];
+        $this->_legalEntities = $data['legalEntities'];
+        $this->_settings = $data['settings'];
 
         foreach ($data['categories'] as $row) {
-            $this->categories[$row['id']] = new Category(
+            $this->_categories[$row['id']] = new Category(
                 id: $row['id'],
                 name: $row['name'],
                 parentId: $row['parentId'] ?? null,
@@ -111,7 +116,7 @@ final class CatalogRepository
         }
 
         foreach ($data['products'] as $row) {
-            $this->products[$row['id']] = new Product(
+            $this->_products[$row['id']] = new Product(
                 id: $row['id'],
                 name: $row['name'],
                 price: (int) $row['price'],
@@ -121,7 +126,7 @@ final class CatalogRepository
         }
 
         foreach ($data['promoCodes'] as $row) {
-            $this->promoCodes[strtoupper($row['code'])] = new PromoCode(
+            $this->_promoCodes[strtoupper($row['code'])] = new PromoCode(
                 code: strtoupper($row['code']),
                 percent: (int) $row['percent'],
                 validFrom: $this->dateAtDayStart($row['validFrom']),
